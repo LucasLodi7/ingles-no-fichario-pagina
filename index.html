@@ -350,11 +350,32 @@ a:focus-visible{outline:3px solid #111827;outline-offset:3px}
   var END_LABEL = '24/12, às 23:59';
   // Link do checkout (Hotmart, Kiwify, Eduzz, etc.). Enquanto estiver vazio, o botão só rola até a oferta.
   var CHECKOUT_URL = '';
+  // Pixel da Meta (ID do conjunto de dados). Deixe vazio para desligar o rastreamento.
+  var META_PIXEL_ID = '1856617525698211';
+  // Valor do produto, usado nos eventos do Pixel.
+  var PRODUCT_VALUE = 29.90;
   // ==========================
 
   if (CHECKOUT_URL) {
     var b = document.getElementById('checkout');
     if (b) b.setAttribute('href', CHECKOUT_URL);
+  }
+
+  // Pixel da Meta: PageView e ViewContent ao abrir; InitiateCheckout ao clicar no botão da oferta.
+  // A compra (Purchase) é registrada pela plataforma de checkout ou pela página de obrigado.
+  if (META_PIXEL_ID) {
+    !function (f, b, e, v, n, t, s) {
+      if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+      if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = [];
+      t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+    }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', META_PIXEL_ID);
+    fbq('track', 'PageView');
+    fbq('track', 'ViewContent', { content_name: 'Inglês no Fichário', content_type: 'product', value: PRODUCT_VALUE, currency: 'BRL' });
+    var checkoutBtn = document.getElementById('checkout');
+    if (checkoutBtn) checkoutBtn.addEventListener('click', function () {
+      fbq('track', 'InitiateCheckout', { content_name: 'Inglês no Fichário', value: PRODUCT_VALUE, currency: 'BRL' });
+    });
   }
   var promos = document.querySelectorAll('[data-promo]');
   var counters = document.querySelectorAll('[data-countdown]');
@@ -376,5 +397,6 @@ a:focus-visible{outline:3px solid #111827;outline-offset:3px}
   setInterval(tick, 30000);
 })();
 </script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1856617525698211&amp;ev=PageView&amp;noscript=1"></noscript>
 </body>
 </html>
