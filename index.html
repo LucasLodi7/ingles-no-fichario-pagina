@@ -267,7 +267,8 @@ a:focus-visible{outline:3px solid #111827;outline-offset:3px}
       <div style="margin-top: 16px; font-size: 16px; font-weight: 600">Você paga</div>
       <div style="margin-top: 4px; font-size: clamp(52px, 8vw, 72px); line-height: 1; font-weight: 800; letter-spacing: -0.03em">R$ 29,90</div>
       <div style="margin-top: 8px; font-size: 16px; color: #4B5563">pagamento único · acesso por e-mail · sem mensalidade</div>
-      
+      <div style="margin-top: 6px; font-size: 14px; color: #6B7280">Pagamento por PIX no checkout seguro da Lowify. A plataforma cobra R$ 0,99 de taxa de serviço, então o total no PIX é R$ 30,89.</div>
+
       <div hidden data-promo style="margin: 20px auto 0; max-width: 520px; padding: 12px 16px; border-radius: 10px; background: #FEF3C7; color: #78350F; font-size: 15px; line-height: 1.45">Preço de agora até <b data-end-label></b>. Data fixa, não reinicia. Faltam <b data-countdown></b>.</div>
       
       <a class="btn" id="checkout" href="#oferta" style="margin-top: 32px; display: flex; align-items: center; justify-content: center; min-height: 60px; padding: 0 24px; background: #1D4ED8; color: #FFFFFF; font-weight: 700; font-size: 19px; border-radius: 12px; text-decoration: none">Quero meu fichário por R$ 29,90</a>
@@ -348,8 +349,8 @@ a:focus-visible{outline:3px solid #111827;outline-offset:3px}
   // Prazo do preço de agora: data fixa, não reinicia. Depois dela, o aviso some sozinho.
   var END_AT = Date.parse('2026-12-24T23:59:59-03:00');
   var END_LABEL = '24/12, às 23:59';
-  // Link do checkout (Hotmart, Kiwify, Eduzz, etc.). Enquanto estiver vazio, o botão só rola até a oferta.
-  var CHECKOUT_URL = '';
+  // Link do checkout (Lowify). Se ficar vazio, o botão só rola até a oferta.
+  var CHECKOUT_URL = 'https://pay.lowify.com.br/checkout?product_id=z6ErWo';
   // Pixel da Meta (ID do conjunto de dados). Deixe vazio para desligar o rastreamento.
   var META_PIXEL_ID = '1135499126150597';
   // Valor do produto, usado nos eventos do Pixel.
