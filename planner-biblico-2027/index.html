@@ -198,9 +198,18 @@ a:focus-visible{outline:3px solid #111827;outline-offset:3px}
   var META_PIXEL_ID = '1135499126150597';
   var PRODUCT_VALUE = 19.90;
 
+  // Repassa ao checkout os parâmetros de campanha (utm_*, fbclid) para a Lowify registrar a origem da venda.
+  function withTracking(base) {
+    try {
+      var p = new URLSearchParams(window.location.search), keep = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid'], q = [];
+      keep.forEach(function (k) { if (p.get(k)) q.push(k + '=' + encodeURIComponent(p.get(k))); });
+      return q.length ? base + (base.indexOf('?') > -1 ? '&' : '?') + q.join('&') : base;
+    } catch (e) { return base; }
+  }
+
   if (CHECKOUT_URL) {
     var b = document.getElementById('checkout');
-    if (b) b.setAttribute('href', CHECKOUT_URL);
+    if (b) b.setAttribute('href', withTracking(CHECKOUT_URL));
   }
 
   if (META_PIXEL_ID) {
