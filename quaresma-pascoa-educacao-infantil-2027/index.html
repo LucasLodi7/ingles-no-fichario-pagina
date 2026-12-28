@@ -29,6 +29,8 @@ a.sample:hover{background:#FAF6FD}
 a:focus-visible,summary:focus-visible{outline:3px solid #111827;outline-offset:3px}
 details summary::-webkit-details-marker{display:none}
 details[open] summary span{transform:rotate(45deg)}
+@media (min-width:721px){#sticky{display:none!important}}
+@media (max-width:720px){footer{padding-bottom:100px!important}}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
 </head>
@@ -146,6 +148,11 @@ details[open] summary span{transform:rotate(45deg)}
 </footer>
 
 </div>
+<div id="sticky" style="font-family:Inter,system-ui,sans-serif;color:#111827;position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid #E5E7EB;padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center;justify-content:space-between;transform:translateY(110%);transition:transform .25s ease">
+  <div style="line-height:1.15"><div style="font-size:12px;color:#6B7280">Pagamento único no Pix</div><div style="font-size:22px;font-weight:800;white-space:nowrap">R$ 14,90</div></div>
+  <a class="btn" id="checkout3" href="#oferta" style="display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;background:#7C4DBA;color:#fff;font-weight:700;font-size:17px;border-radius:12px;text-decoration:none;white-space:nowrap">Quero o kit</a>
+</div>
+
 <script>
 (function () {
   var CHECKOUT_URL = 'https://pay.lowify.com.br/checkout?product_id=3GUVyu';
@@ -161,7 +168,14 @@ details[open] summary span{transform:rotate(45deg)}
       return q.length ? base + (base.indexOf('?') > -1 ? '&' : '?') + q.join('&') : base;
     } catch (e) { return base; }
   }
-  var btns = [document.getElementById('checkout'), document.getElementById('checkout2')];
+  var st = document.getElementById('sticky'), of = document.getElementById('oferta');
+  function updSticky() {
+    var y = window.pageYOffset || 0, r = of ? of.getBoundingClientRect() : null;
+    var inOf = r && r.top < window.innerHeight && r.bottom > 0;
+    st.style.transform = (y > 600 && !inOf) ? 'translateY(0)' : 'translateY(110%)';
+  }
+  window.addEventListener('scroll', updSticky, { passive: true }); updSticky();
+  var btns = [document.getElementById('checkout'), document.getElementById('checkout2'), document.getElementById('checkout3')];
   btns.forEach(function (b) { if (b) b.setAttribute('href', withTracking(CHECKOUT_URL)); });
   if (META_PIXEL_ID) {
     !function (f, b, e, v, n, t, s) {
